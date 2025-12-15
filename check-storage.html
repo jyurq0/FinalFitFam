@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Check LocalStorage</title></head>
+<body>
+<h2>FitFam LocalStorage Data</h2>
+<pre id="output"></pre>
+<script>
+const output = document.getElementById('output');
+const data = {
+  workoutSchedules: localStorage.getItem('workoutSchedules'),
+  pendingSchedules: localStorage.getItem('pendingSchedules'),
+  user: localStorage.getItem('fitnessAppUser')
+};
+output.textContent = JSON.stringify(data, null, 2);
+</script>
+</body>
+</html>

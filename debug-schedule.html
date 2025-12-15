@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Schedule Flow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .section {
+            background: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #666;
+            padding-bottom: 10px;
+        }
+        pre {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .empty {
+            color: #999;
+            font-style: italic;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .clear-btn {
+            background: #dc3545;
+        }
+        .clear-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <h1>FitFam Schedule Debug Tool</h1>
+
+    <div class="section">
+        <h2>Controls</h2>
+        <button onclick="refreshData()">🔄 Refresh Data</button>
+        <button class="clear-btn" onclick="clearSchedules()">🗑️ Clear All Schedules</button>
+        <button onclick="window.location.href='http://localhost:5173'">↗️ Open App</button>
+    </div>
+
+    <div class="section">
+        <h2>Pending Schedules</h2>
+        <pre id="pendingSchedules"></pre>
+    </div>
+
+    <div class="section">
+        <h2>Confirmed Workout Schedules</h2>
+        <pre id="workoutSchedules"></pre>
+    </div>
+
+    <div class="section">
+        <h2>User Data</h2>
+        <pre id="userData"></pre>
+    </div>
+
+    <div class="section">
+        <h2>Instructions</h2>
+        <ol>
+            <li>Open the app and go to Chat</li>
+            <li>Select a match and click the calendar icon</li>
+            <li>Fill in the schedule details and submit</li>
+            <li>Wait 2 seconds for auto-confirmation</li>
+            <li>Come back here and click "🔄 Refresh Data"</li>
+            <li>Check if the schedule appears in "Confirmed Workout Schedules"</li>
+        </ol>
+        <p><strong>Expected:</strong> After 2 seconds, the schedule should move from "Pending" to "Confirmed Workout Schedules"</p>
+    </div>
+
+    <script>
+        function refreshData() {
+            const pending = localStorage.getItem('pendingSchedules');
+            const workouts = localStorage.getItem('workoutSchedules');
+            const user = localStorage.getItem('fitnessAppUser');
+
+            document.getElementById('pendingSchedules').textContent =
+                pending ? JSON.stringify(JSON.parse(pending), null, 2) : 'No pending schedules';
+
+            document.getElementById('workoutSchedules').textContent =
+                workouts ? JSON.stringify(JSON.parse(workouts), null, 2) : 'No workout schedules';
+
+            document.getElementById('userData').textContent =
+                user ? JSON.stringify(JSON.parse(user), null, 2) : 'No user data';
+        }
+
+        function clearSchedules() {
+            if (confirm('Are you sure you want to clear all schedules?')) {
+                localStorage.removeItem('pendingSchedules');
+                localStorage.removeItem('workoutSchedules');
+                refreshData();
+                alert('Schedules cleared!');
+            }
+        }
+
+        // Auto-refresh every 2 seconds
+        setInterval(refreshData, 2000);
+
+        // Initial load
+        refreshData();
+    </script>
+</body>
+</html>
